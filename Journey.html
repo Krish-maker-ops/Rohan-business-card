@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rohan Deshmukh — Trainer Journey</title>
+  <style>
+    :root {
+      --bg: #111210;
+      --paper: #191a17;
+      --ink: #f3f1eb;
+      --muted: #a4a299;
+      --rule: #2c2e29;
+      --accent: #d99b26;
+      --accent-soft: rgba(217, 155, 38, 0.14);
+      --accent-ink: #14110a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100svh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      padding: 24px 16px 72px;
+      line-height: 1.55;
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Top sticky bar */
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .back:hover { border-color: var(--accent); color: var(--accent); }
+    .eyebrow {
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Hero intro */
+    .intro {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 18px;
+      align-items: center;
+      padding: 20px;
+      border-radius: 18px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+    }
+    .avatar {
+      width: 92px;
+      height: 92px;
+      border-radius: 14px;
+      object-fit: cover;
+      object-position: center top;
+      border: 1px solid var(--rule);
+      background: #222420;
+    }
+    .intro h1 {
+      font-size: 1.65rem;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+    .intro p {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Overall Progression Roadmap Diagram */
+    .roadmap {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+    }
+    .roadmap-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .roadmap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Story Timeline Spine */
+    .timeline {
+      position: relative;
+      margin-top: 32px;
+      padding-left: 28px;
+      display: grid;
+      gap: 28px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent), var(--rule) 85%);
+    }
+
+    .chapter {
+      position: relative;
+      border-radius: 18px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      overflow: hidden;
+    }
+    .chapter::before {
+      content: "";
+      position: absolute;
+      left: -26px;
+      top: 24px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    /* Chapter image banner */
+    .media {
+      position: relative;
+      height: 210px;
+      background: #1d1f1b;
+      border-bottom: 1px solid var(--rule);
+      overflow: hidden;
+    }
+    .media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      display: none;
+    }
+    .media-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px;
+      text-align: center;
+      color: var(--muted);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(217, 155, 38, 0.12), transparent 55%),
+        #1c1e1a;
+    }
+    .media-fallback strong {
+      font-size: 0.85rem;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+    .media-fallback span {
+      font-size: 0.76rem;
+    }
+    .chapter-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(17, 18, 16, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.75rem;
+      font-weight: 650;
+      color: var(--accent);
+    }
+
+    .chapter-body {
+      padding: 20px;
+      display: grid;
+      gap: 14px;
+    }
+    .chapter-head h2 {
+      font-size: 1.24rem;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .chapter-loc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .story {
+      font-size: 0.94rem;
+      color: #dcd9d0;
+    }
+    .quote {
+      padding: 11px 14px;
+      border-left: 3px solid var(--accent);
+      background: rgba(17, 18, 16, 0.65);
+      border-radius: 0 10px 10px 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* Stage SVG Diagram Box */
+    .diagram-box {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--rule);
+      background: #131411;
+    }
+    .diagram-caption {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-weight: 650;
+    }
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .takeaways {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--rule);
+      background: rgba(17, 18, 16, 0.75);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* Bottom CTA */
+    .footer-cta {
+      margin-top: 32px;
+      padding: 22px;
+      border-radius: 18px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .footer-cta h3 { font-size: 1.1rem; }
+    .footer-cta p { font-size: 0.88rem; color: var(--muted); margin-top: 3px; }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 18px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 520px) {
+      .intro { grid-template-columns: 72px 1fr; padding: 16px; }
+      .avatar { width: 72px; height: 72px; }
+      .timeline { padding-left: 22px; }
+      .chapter::before { left: -20px; width: 12px; height: 12px; }
+      .media { height: 180px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top">
+      <a class="back" href="./index.html">← Back to Card</a>
+      <span class="eyebrow">Coaching Story &amp; Method</span>
+    </div>
+
+    <header class="intro">
+      <img class="avatar" src="./Matt-WP.jpg" alt="Rohan Deshmukh" onerror="this.style.display='none'" />
+      <div>
+        <h1>How I Build Pain-Free Strength</h1>
+        <p>From fixing my own lower-back injury to coaching 150+ working professionals in Pune—each stage shaped the system I use today.</p>
+      </div>
+    </header>
+
+    <!-- Macro Progression Diagram -->
+    <section class="roadmap" aria-label="Coaching Evolution Diagram">
+      <div class="roadmap-label">Evolution of My Coaching System (2018 → Present)</div>
+      <svg viewBox="0 0 660 110" role="img" aria-label="Three stage progression from Movement Mechanics to Strength Systems to Rehab and Longevity">
+        <line x1="95" y1="42" x2="565" y2="42" stroke="#2c2e29" stroke-width="3" stroke-dasharray="6 6" />
+        <line x1="95" y1="42" x2="565" y2="42" stroke="#d99b26" stroke-width="2.5" />
+
+        <!-- Node 1 -->
+        <circle cx="95" cy="42" r="16" fill="#191a17" stroke="#d99b26" stroke-width="3" />
+        <text x="95" y="47" text-anchor="middle" fill="#f3f1eb" font-size="12" font-weight="700">01</text>
+        <text x="95" y="76" text-anchor="middle" fill="#f3f1eb" font-size="12" font-weight="600">2018–2020</text>
+        <text x="95" y="93" text-anchor="middle" fill="#a4a299" font-size="11">Biomechanics</text>
+
+        <!-- Node 2 -->
+        <circle cx="330" cy="42" r="16" fill="#191a17" stroke="#d99b26" stroke-width="3" />
+        <text x="330" y="47" text-anchor="middle" fill="#f3f1eb" font-size="12" font-weight="700">02</text>
+        <text x="330" y="76" text-anchor="middle" fill="#f3f1eb" font-size="12" font-weight="600">2021–2023</text>
+        <text x="330" y="93" text-anchor="middle" fill="#a4a299" font-size="11">Floor Coaching</text>
+
+        <!-- Node 3 -->
+        <circle cx="565" cy="42" r="16" fill="#d99b26" />
+        <text x="565" y="47" text-anchor="middle" fill="#14110a" font-size="12" font-weight="800">03</text>
+        <text x="565" y="76" text-anchor="middle" fill="#f3f1eb" font-size="12" font-weight="600">2024–Now</text>
+        <text x="565" y="93" text-anchor="middle" fill="#d99b26" font-size="11">Rehab + Strength</text>
+      </svg>
+    </section>
+
+    <section class="timeline" aria-label="Journey Chapters">
+      <!-- STAGE 1 -->
+      <article class="chapter">
+        <div class="media">
+          <img src="./assets/stage-1.jpg" alt="Early sports science and mobility study" onload="this.style.display='block'; this.nextElementSibling.style.display='none';" onerror="this.remove()" />
+          <div class="media-fallback">
+            <strong>Chapter 01 · The Turning Point</strong>
+            <span>Add photo at ./assets/stage-1.jpg</span>
+          </div>
+          <span class="chapter-badge">Chapter 01 · 2018–2020</span>
+        </div>
+
+        <div class="chapter-body">
+          <div class="chapter-head">
+            <h2>Learning Why Most Gym Programs Break People</h2>
+            <div class="chapter-loc">Pune · Sports Science &amp; Movement Foundations</div>
+          </div>
+
+          <p class="story">
+            I didn’t start as a naturally flexible athlete. After tweaking my lower back chasing heavy deadlifts with poor hip mechanics, I spent two years studying biomechanics, joint prep, and load management—realizing that 80% of gym injuries happen before the first heavy set even starts.
+          </p>
+
+          <blockquote class="quote">
+            “Before adding plates to the bar, earn the range of motion to control them.”
+          </blockquote>
+
+          <div class="diagram-box">
+            <div class="diagram-caption">Diagram · The 3-Step Foundation I Built Here</div>
+            <svg viewBox="0 0 600 92" role="img" aria-label="Assessment leads to Mobility, which unlocks Strength">
+              <rect x="6" y="16" width="168" height="58" rx="10" fill="#191a17" stroke="#2c2e29" />
+              <text x="90" y="40" text-anchor="middle" fill="#d99b26" font-size="11" font-weight="700">1. SCREEN</text>
+              <text x="90" y="58" text-anchor="middle" fill="#f3f1eb" font-size="12">Hip &amp; T-Spine Check</text>
+
+              <path d="M182 45 H210" stroke="#d99b26" stroke-width="2" />
+              <polygon points="210,41 218,45 210,49" fill="#d99b26" />
+
+              <rect x="222" y="16" width="168" height="58" rx="10" fill="#191a17" stroke="#2c2e29" />
+              <text x="306" y="40" text-anchor="middle" fill="#d99b26" font-size="11" font-weight="700">2. STABILIZE</text>
+              <text x="306" y="58" text-anchor="middle" fill="#f3f1eb" font-size="12">Core Bracing &amp; Tempo</text>
+
+              <path d="M398 45 H426" stroke="#d99b26" stroke-width="2" />
+              <polygon points="426,41 434,45 426,49" fill="#d99b26" />
+
+              <rect x="438" y="16" width="156" height="58" rx="10" fill="#191a17" stroke="#d99b26" />
+              <text x="516" y="40" text-anchor="middle" fill="#d99b26" font-size="11" font-weight="700">3. LOAD</text>
+              <text x="516" y="58" text-anchor="middle" fill="#f3f1eb" font-size="12">Progressive Compound</text>
+            </svg>
+          </div>
+
+          <div class="takeaways">
+            <span class="pill">Movement Screening</span>
+            <span class="pill">Joint-First Warmups</span>
+            <span class="pill">Zero-Ego Progression</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- STAGE 2 -->
+      <article class="chapter">
+        <div class="media">
+          <img src="./assets/stage-2.jpg" alt="Coaching clients on the gym floor in Kharadi" onload="this.style.display='block'; this.nextElementSibling.style.display='none';" onerror="this.remove()" />
+          <div class="media-fallback">
+            <strong>Chapter 02 · 10,000+ Floor Hours</strong>
+            <span>Add photo at ./assets/stage-2.jpg</span>
+          </div>
+          <span class="chapter-badge">Chapter 02 · 2021–2023</span>
+        </div>
+
+        <div class="chapter-body">
+          <div class="chapter-head">
+            <h2>Coaching Busy IT &amp; Corporate Professionals</h2>
+            <div class="chapter-loc">Kharadi, Pune · Strength &amp; Conditioning Coach</div>
+          </div>
+
+          <p class="story">
+            Working on the gym floor in Kharadi meant coaching software engineers, founders, and parents sitting 9–10 hours a day. Cookie-cutter 6-day bodybuilding splits burned them out. I redesigned programming around 3–4 focused 55-minute sessions per week—delivering visible fat loss and strength gains without wrecking their workday energy.
+          </p>
+
+          <blockquote class="quote">
+            “Consistency beats intensity when a client has a 10 AM standup and back-to-back deadlines.”
+          </blockquote>
+
+          <div class="diagram-box">
+            <div class="diagram-caption">Diagram · Weekly Energy &amp; Recovery Balance</div>
+            <svg viewBox="0 0 600 105" role="img" aria-label="Bar diagram comparing sustainable 4-day training load versus burnout splits">
+              <text x="10" y="26" fill="#a4a299" font-size="11">Random 6-Day Split</text>
+              <rect x="165" y="13" width="380" height="18" rx="6" fill="#2c2e29" />
+              <rect x="165" y="13" width="340" height="18" rx="6" fill="#7a4b2a" />
+              <text x="515" y="26" fill="#a4a299" font-size="11">High Fatigue</text>
+
+              <text x="10" y="64" fill="#f3f1eb" font-size="11" font-weight="600">My 4-Day System</text>
+              <rect x="165" y="51" width="380" height="18" rx="6" fill="#2c2e29" />
+              <rect x="165" y="51" width="265" height="18" rx="6" fill="#d99b26" />
+              <text x="440" y="64" fill="#d99b26" font-size="11" font-weight="700">Peak Progress</text>
+
+              <text x="165" y="92" fill="#a4a299" font-size="10.5">4 × 55 min sessions · 8,000 daily steps · high-protein habit tracking</text>
+            </svg>
+          </div>
+
+          <div class="takeaways">
+            <span class="pill">120+ Transformations</span>
+            <span class="pill">55-Min Express Blocks</span>
+            <span class="pill">Desk-Posture Fixes</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- STAGE 3 -->
+      <article class="chapter">
+        <div class="media">
+          <img src="./Matt-WP.jpg" alt="Rohan Deshmukh at Ironcraft Studio" onload="this.style.display='block'; this.nextElementSibling.style.display='none';" onerror="this.remove()" />
+          <div class="media-fallback">
+            <strong>Chapter 03 · Ironcraft Studio</strong>
+            <span>1-on-1 Strength &amp; Rehab</span>
+          </div>
+          <span class="chapter-badge">Chapter 03 · 2024–Present</span>
+        </div>
+
+        <div class="chapter-body">
+          <div class="chapter-head">
+            <h2>1-on-1 Rehab &amp; Performance Lead</h2>
+            <div class="chapter-loc">Ironcraft Studio, Kharadi · Current Chapter</div>
+          </div>
+
+          <p class="story">
+            Today, clients come to me when they want two things at once: to look and feel athletic, and to train around old knee, shoulder, or lower-back issues with confidence. Every client gets a custom tracking sheet, movement video feedback, and direct WhatsApp check-ins between sessions.
+          </p>
+
+          <blockquote class="quote">
+            “My goal isn’t to keep you dependent on a trainer forever—it’s to make you the strongest, most capable person in your own body.”
+          </blockquote>
+
+          <div class="diagram-box">
+            <div class="diagram-caption">Diagram · Your First 90 Days With Me</div>
+            <svg viewBox="0 0 600 94" role="img" aria-label="90 day client roadmap: Month 1 Reset, Month 2 Build, Month 3 Perform">
+              <rect x="6" y="14" width="186" height="66" rx="10" fill="#191a17" stroke="#2c2e29" />
+              <text x="20" y="36" fill="#d99b26" font-size="11" font-weight="700">MONTH 01 · RESET</text>
+              <text x="20" y="54" fill="#f3f1eb" font-size="12" font-weight="600">Pain-Free Mechanics</text>
+              <text x="20" y="70" fill="#a4a299" font-size="10.5">Posture, core &amp; sleep baseline</text>
+
+              <rect x="207" y="14" width="186" height="66" rx="10" fill="#191a17" stroke="#2c2e29" />
+              <text x="221" y="36" fill="#d99b26" font-size="11" font-weight="700">MONTH 02 · BUILD</text>
+              <text x="221" y="54" fill="#f3f1eb" font-size="12" font-weight="600">Strength &amp; Muscle</text>
+              <text x="221" y="70" fill="#a4a299" font-size="10.5">Progressive overload + nutrition</text>
+
+              <rect x="408" y="14" width="186" height="66" rx="10" fill="#191a17" stroke="#d99b26" />
+              <text x="422" y="36" fill="#d99b26" font-size="11" font-weight="700">MONTH 03 · PERFORM</text>
+              <text x="422" y="54" fill="#f3f1eb" font-size="12" font-weight="600">Visible Recomp</text>
+              <text x="422" y="70" fill="#a4a299" font-size="10.5">PR lifts &amp; self-sustained habits</text>
+            </svg>
+          </div>
+
+          <div class="takeaways">
+            <span class="pill">Return-to-Lifting Rehab</span>
+            <span class="pill">Weekly Form Reviews</span>
+            <span class="pill">1-on-1 Accountability</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer-cta">
+      <div>
+        <h3>Ready to start your Chapter 01?</h3>
+        <p>Book a 45-minute movement assessment &amp; trial session in Kharadi.</p>
+      </div>
+      <a class="cta-btn" href="https://wa.me/919876543210?text=Hi%20Rohan%2C%20I%20read%20your%20journey%20and%20want%20to%20book%20a%20trial%20session." target="_blank" rel="noopener">
+        Book Trial on WhatsApp
+      </a>
+    </footer>
+  </main>
+</body>
+</html>

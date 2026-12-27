@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rohan Deshmukh — Personal Training Plans</title>
+  <style>
+    :root {
+      --bg: #111210;
+      --paper: #191a17;
+      --ink: #f3f1eb;
+      --muted: #a4a299;
+      --rule: #2c2e29;
+      --accent: #d99b26;
+      --accent-ink: #14110a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100svh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      padding: 24px 16px 72px;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 680px; margin: 0 auto; }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .link-btn:hover, .link-btn.active { border-color: var(--accent); color: var(--accent); }
+    .eyebrow {
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    h1 { font-size: 1.8rem; letter-spacing: -0.025em; line-height: 1.15; }
+    .sub { margin-top: 6px; color: var(--muted); font-size: 0.94rem; }
+
+    .grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .plan-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 20px;
+      border-radius: 16px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+    }
+    .plan-card.featured { border-color: var(--accent); }
+    .tag {
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(217, 155, 38, 0.12);
+    }
+    .term { font-size: 1.12rem; font-weight: 700; }
+    .price { font-size: 1.55rem; font-weight: 750; letter-spacing: -0.02em; }
+    .per { font-size: 0.8rem; color: var(--muted); }
+    .list {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      border-top: 1px solid var(--rule);
+      padding-top: 12px;
+    }
+    .cta {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .cta.ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--rule);
+    }
+    .cta.ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top">
+      <div class="nav">
+        <a class="link-btn" href="./index.html">← Card</a>
+        <a class="link-btn active" href="./plans.html">Plans</a>
+        <a class="link-btn" href="./service.html">Services</a>
+        <a class="link-btn" href="./Journey.html">Journey</a>
+      </div>
+      <span class="eyebrow">Charges</span>
+    </div>
+
+    <h1>Personal Training Plans</h1>
+    <p class="sub">1-on-1 coaching at Ironcraft Studio, Kharadi. Tap any package to inquire on WhatsApp.</p>
+
+    <section class="grid" aria-label="Personal Training Packages">
+      <article class="plan-card">
+        <span class="tag">Starter</span>
+        <div class="term">1 Month</div>
+        <div class="price">₹12,000</div>
+        <div class="per">Movement screen + baseline program</div>
+        <ul class="list">
+          <li>12–16 coached sessions</li>
+          <li>Form &amp; posture audit</li>
+          <li>Daily step &amp; protein target</li>
+        </ul>
+        <a class="cta ghost" href="https://wa.me/919876543210?text=Hi%20Rohan%2C%20I%20want%20details%20on%20the%201%20Month%20Personal%20Training%20plan%20(%E2%82%B912%2C000)." target="_blank" rel="noopener">Inquire 1 Month</a>
+      </article>
+
+      <article class="plan-card">
+        <span class="tag">Save ₹4k</span>
+        <div class="term">3 Months</div>
+        <div class="price">₹32,000</div>
+        <div class="per">Full 90-day reset &amp; strength block</div>
+        <ul class="list">
+          <li>Everything in 1 Month</li>
+          <li>Bi-weekly progress check-ins</li>
+          <li>Travel/deload adjustments</li>
+        </ul>
+        <a class="cta ghost" href="https://wa.me/919876543210?text=Hi%20Rohan%2C%20I%20want%20details%20on%20the%203%20Months%20Personal%20Training%20plan%20(%E2%82%B932%2C000)." target="_blank" rel="noopener">Inquire 3 Months</a>
+      </article>
+
+      <article class="plan-card featured">
+        <span class="tag">Most Popular</span>
+        <div class="term">6 Months</div>
+        <div class="price">₹58,000</div>
+        <div class="per">Recomp + rehab resilience cycles</div>
+        <ul class="list">
+          <li>Everything in 3 Months</li>
+          <li>Video lift-review support</li>
+          <li>Priority morning/evening slots</li>
+        </ul>
+        <a class="cta" href="https://wa.me/919876543210?text=Hi%20Rohan%2C%20I%20want%20details%20on%20the%206%20Months%20Personal%20Training%20plan%20(%E2%82%B958%2C000)." target="_blank" rel="noopener">Inquire 6 Months</a>
+      </article>
+
+      <article class="plan-card">
+        <span class="tag">Best Value</span>
+        <div class="term">1 Year</div>
+        <div class="price">₹1,05,000</div>
+        <div class="per">Year-round periodization &amp; coaching</div>
+        <ul class="list">
+          <li>Everything in 6 Months</li>
+          <li>4 mesocycles (strength to peak)</li>
+          <li>Injury-return protocol included</li>
+        </ul>
+        <a class="cta ghost" href="https://wa.me/919876543210?text=Hi%20Rohan%2C%20I%20want%20details%20on%20the%201%20Year%20Personal%20Training%20plan%20(%E2%82%B91%2C05%2C000)." target="_blank" rel="noopener">Inquire 1 Year</a>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
